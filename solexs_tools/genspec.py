@@ -239,10 +239,13 @@ def solexs_genspec(spec_file,tstart,tstop,gti_file,outfile=None,clobber=True): #
     spec_data = np.zeros(n_ch)
     stat_err = np.zeros(n_ch)
     sys_err = np.zeros(n_ch)
-    exposure = 0
+    exposure = 0.0
 
     for di in data_f:
-        spec_data = spec_data + di[4]
+        if np.isnan(di[5]) or np.all(np.isnan(di[4])):
+            continue
+
+        spec_data = spec_data + np.nan_to_num(di[4], nan=0.0)
         # stat_err = stat_err + np.sqrt(di[4])
         # sys_err = sys_err
         exposure = exposure + di[5]
